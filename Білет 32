@@ -1,0 +1,37 @@
+# -*- coding: cp1251 -*-
+import random
+
+
+size = 6
+matrix = [[random.randint(1, 100) for j in range(size)] for i in range(size)]
+
+print("Початкова матриця:")
+for row in matrix:
+    print(row)
+
+min_above = None
+min_below = None
+
+for i in range(size):
+    for j in range(size):
+        if j > i:  
+            if min_above is None or matrix[i][j] < min_above:
+                min_above = matrix[i][j]
+        elif j < i:  
+            if min_below is None or matrix[i][j] < min_below:
+                min_below = matrix[i][j]
+
+print(f"\nМінімум над діагоналлю: {min_above}")
+print(f"Мінімум під діагоналлю: {min_below}")
+
+
+max_of_mins = max(min_above, min_below)
+print(f"Більше з них: {max_of_mins}")
+
+
+for i in range(size):
+    matrix[i][i] = max_of_mins
+
+print("\nМатриця після заміни діагоналі:")
+for row in matrix:
+    print(row)
